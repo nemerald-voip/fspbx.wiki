@@ -17,6 +17,7 @@ Update your menus with these new links to take advantage of all new functionalit
 1. Active calls - /active-calls
 1. Firewall - /firewall
 1. Extension Statistics - /extension-statistics
+1. Mobile Apps - /apps
 
 ## Premium modules
 Contact Center Module. Includes a visual dashboard with statistics and pages to simplify queue and agent management. 
