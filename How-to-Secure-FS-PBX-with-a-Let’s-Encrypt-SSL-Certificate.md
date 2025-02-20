@@ -1,0 +1,47 @@
+## Introduction
+
+Securing your FS PBX installation with an SSL certificate is crucial for ensuring secure communications. This guide will walk you through the process of installing a **Let's Encrypt SSL certificate** using **Dehydrated** after setting up FS PBX.
+
+## Prerequisites
+Before you begin, ensure:
+
+* FS PBX is installed and running.
+* You have a domain name (e.g., pbx.example.com).
+* Your server is publicly accessible on ports 80 and 443.
+* A user with sudo privileges
+
+# Step 1: Run the SSL Installation Command
+FS PBX includes an **Artisan command** that automates the process of generating and installing SSL certificates. To execute the script:
+1. Navigate to the FS PBX project directory:
+
+   `cd /var/www/fspbx`
+
+2. Run the command to install the certificate:
+
+   `php artisan app:install-lets-encrypt-certificate`
+
+3. Enter the domain when prompted (e.g., `fs-pbx.example.com`).
+
+# Step 2: Verify SSL Installation
+To confirm that the SSL certificate is working correctly, open a web browser and visit:
+
+`https://fs-pbx.example.com`
+
+
+# Step 3: Enable Auto-Renewal
+
+The script automatically sets up a cron job to renew the certificate:
+
+`0 3 * * * dehydrated -c && systemctl reload nginx`
+
+# Conclusion
+
+You have successfully installed and configured a **Let's Encrypt SSL certificate** for FS PBX using **Dehydrated**. Your PBX is now secured with HTTPS, and the certificate will automatically renew.
+
+If you encounter any issues, check the logs with:
+
+`sudo journalctl -u nginx --no-pager`
+
+
+
+
