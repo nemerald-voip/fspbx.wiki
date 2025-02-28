@@ -11,7 +11,6 @@ Update your menus with these new links to take advantage of all new functionalit
 1. Fax Server - /faxes
 1. Messages - /messages
 1. Message Settings - /message-settings
-1. Ringotel Apps - /apps
 1. Group Manager - /groups
 1. Registrations - /registrations
 1. Active calls - /active-calls
