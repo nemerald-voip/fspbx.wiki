@@ -42,6 +42,15 @@ If you encounter any issues, check the logs with:
 
 `sudo journalctl -u nginx --no-pager`
 
+# Updating Environment Configuration
 
+After creating the SSL certificate, it is recommended to update the `.env` file with the following settings:
 
+```
+APP_URL=https://fs-pbx.example.com
+SESSION_DOMAIN=fs-pbx.example.com
+SANCTUM_STATEFUL_DOMAINS=fs-pbx.example.com
+```
+
+These settings ensure that your application correctly handles secure sessions and authentication over HTTPS.
 
