@@ -54,3 +54,6 @@ SANCTUM_STATEFUL_DOMAINS=fs-pbx.example.com
 
 These settings ensure that your application correctly handles secure sessions and authentication over HTTPS.
 
+After making changes to this file make sure to run this command
+`php artisan config:cache`
+
