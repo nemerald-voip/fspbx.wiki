@@ -16,6 +16,7 @@ Update your menus with these new links to take advantage of all new functionalit
 1. Active calls - /active-calls
 1. Firewall - /firewall
 1. Extension Statistics - /extension-statistics
+1. Wakeup Calls - /wakeup-calls
 1. Ringotel Apps Settings - /apps
 1. Virtual Receptionist (IVR Menu) - /virtual-receptionists
 
