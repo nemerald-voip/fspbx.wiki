@@ -1,1 +1,1 @@
-Welcome to the fspbx wiki!
+Please choose a topic from the menu that you want to learn about. 
