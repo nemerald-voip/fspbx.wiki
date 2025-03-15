@@ -84,3 +84,20 @@ Now we will enable TLS support in FreeSWITCH’s SIP profiles and adjust setting
 * **Advanced -> Variables:** In the FS PBX GUI, navigate to **Advanced -> Variables**. Here, you can check **SIP Profile: Internal** and **External** sections for:
    * internal_ssl_enable = **true**
    * external_ssl_enable = **true**
+
+* **Advanced -> SIP Profiles:** Go to **Advanced -> SIP Profiles -> Internal**. This shows the internal profile parameters. Scroll and verify that ws-binding and wss-binding are present and enabled​.
+   ```
+   <param name="ws-binding" value=":5066"/>       <!-- optional: enable unencrypted WS -->
+   <param name="wss-binding" value=":7443"/>     <!-- enable secure WebSocket on port 7443 -->
+   ```
+   Do the same for the external profile if you plan to allow WebSockets on external (commonly not needed unless you have external WS clients).
+After applying, restart or rescan the SIP profile. This tells FreeSWITCH to listen on those ports for SIP over WebSocket. WSS is required for browser-based calls (WebRTC) when the site is served over HTTPS.
+
+* **Extensions Settings:** By default, extensions in FS PBX can use UDP, TCP, or TLS for registration as long as the server supports them. There isn’t a per-extension “enable TLS” toggle – you simply configure the device (phone or softphone) to connect with TLS to port 5061. FS PBX will accept it because we enabled TLS on the profile. However, you should double-check extension password security since opening TLS will expose another entry point for registration attempts.
+
+* **Dialplan (Optional SRTP enforcement):** By default, SRTP enforcement is not strict (to maintain compatibility). If you require all calls from TLS endpoints to be encrypted, you could modify the dial-string or use FS PBX’s Dialplan manager to require `rtp_secure_media=true`. This is an advanced configuration and should be tested carefully (many ITSP trunks don’t support SRTP, so you may not want to enforce it globally). For most setups, enabling TLS on registration is enough, and endpoints will use SRTP if they are WebRTC or if configured to do so.
+
+After updating FS PBX settings, **flush the cache** and **rescan** profiles if you made changes through the GUI. The FS PBX interface and FreeSWITCH should now be configured to use your SSL certificate for both HTTPS and SIP TLS/WSS.
+
+# 4. TLS Security 
+The TLS connection uses standard SSL protocols. Most modern phones and softphones will trust common commercial CAs. To avoid Man-in-the-Middle attacks, clients should verify the server certificate. This means the client must trust the CA that signed your cert. If you purchased from a well-known CA, most devices (and browsers for WebRTC) will implicitly trust it. Avoid using self-signed or private CA certs for client-facing TLS to prevent trust issues. It’s also wise to disable old TLS versions if any of your clients allow (e.g., force TLS 1.2+ as mentioned). You can also configure FreeSWITCH to present the full certificate chain (which we did by using fullchain.pem in all.pem) so that clients can validate up to the root. There is an option to require mutual TLS (client certificates), but that’s rarely used in SIP and is beyond the scope of this guide.
