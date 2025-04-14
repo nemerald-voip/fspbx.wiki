@@ -52,8 +52,23 @@ SESSION_DOMAIN=fs-pbx.example.com
 SANCTUM_STATEFUL_DOMAINS=fs-pbx.example.com
 ```
 
-These settings ensure that your application correctly handles secure sessions and authentication over HTTPS.
+**Key Points:**
 
-After making changes to this file make sure to run this command
+-   **APP_URL**\
+    This variable sets the base URL of your application.
+
+-   **SESSION_DOMAIN**\
+    This setting defines the primary domain for your session cookies.
+
+      * You can use a wildcard here: `.example.com`
+
+-   **SANCTUM_STATEFUL_DOMAINS**\
+    **Important:** This configuration is an **array** of domains that Laravel Sanctum will treat as stateful. That means every domain from which you plan to make authenticated API requests must be added here.
+
+    -   **Example:** If you have multiple subdomains (e.g., `fs-pbx.example.com`, `api.fs-pbx.example.com`, and `dashboard.fs-pbx.example.com`), then list all of them separated by commas:
+
+        `SANCTUM_STATEFUL_DOMAINS=fs-pbx.example.com,api.fs-pbx.example.com,dashboard.fs-pbx.example.com`
+
+These settings ensure that your application correctly handles secure sessions and authentication over HTTPS. After making changes to your `.env` file, run the following command to refresh the configuration cache:
+
 `php artisan config:cache`
-
