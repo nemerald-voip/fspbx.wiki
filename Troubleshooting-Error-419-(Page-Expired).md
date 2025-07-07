@@ -65,7 +65,7 @@ Double-check:
 📌 Quick Example
 ----------------
 
-If you're accessing the app using `https://tx01.us.nemerald.net`, then:
+If you're accessing the app using `https://fs-pbx.example.com`, then:
 
 ```
 APP_URL=https://fs-pbx.example.com
